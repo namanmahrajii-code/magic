@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Magic — Restaurant</title>
+    <meta name="description"
+        content="Magic Restaurant — delightful flavours, cozy ambience. Book a table, view our menu, or order online." />
+    <link rel="stylesheet" href="magicrestro.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent: #d97706;
+            /* warm saffron */
+            --dark: #0f172a;
+            --muted: #64748b;
+            --bg: #fff;
+            --card: #f8fafc;
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: linear-gradient(180deg, #fff 0%, #fffaf0 100%);
+            color: var(--dark);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 24px
+        }
+
+        /* header */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 0
+        }
+
+        .brand {
+            display: flex;
+            gap: 12px;
+            align-items: center
+        }
+
+        .logo {
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--accent), #fb923c);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 18px
+        }
+
+        nav {
+            display: flex;
+            gap: 18px;
+            align-items: center
+        }
+
+        nav a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 600
+        }
+
+        .cta {
+            background: var(--accent);
+            color: #fff;
+            padding: 10px 14px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700
+        }
+
+        /* hero */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 420px;
+            gap: 28px;
+            align-items: center;
+            margin-top: 14px
+        }
+
+        .hero .eyebrow {
+            color: var(--muted);
+            font-weight: 600
+        }
+
+        .hero h1 {
+            font-size: 40px;
+            margin: 8px 0 12px
+        }
+
+        .hero p {
+            color: var(--muted);
+            line-height: 1.5
+        }
+
+        .hero .actions {
+            margin-top: 18px;
+            display: flex;
+            gap: 12px
+        }
+
+        .btn {
+            padding: 12px 18px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700
+        }
+
+        .btn-primary {
+            background: var(--dark);
+            color: #fff
+        }
+
+        .btn-outline {
+            border: 2px solid var(--dark);
+            color: var(--dark);
+            background: transparent
+        }
+
+        .card {
+            background: var(--card);
+            padding: 18px;
+            border-radius: 14px;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06)
+        }
+
+        .hero-image {
+            border-radius: 12px;
+            overflow: hidden
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block
+        }
+
+        /* sections */
+        section {
+            margin-top: 36px
+        }
+
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: end
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-top: 16px
+        }
+
+        .menu-item {
+            padding: 14px;
+            border-radius: 10px;
+            background: white;
+            border: 1px solid #eef2f7
+        }
+
+        .price {
+            float: right;
+            font-weight: 700;
+            color: var(--accent)
+        }
+
+        /* gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 8px
+        }
+
+        /* reservation */
+        .form-row {
+            display: flex;
+            gap: 10px
+        }
+
+        .form-row input,
+        .form-row select {
+            flex: 1;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #e6eef7
+        }
+
+        .form-actions {
+            margin-top: 10px
+        }
+
+        /* footer */
+        footer {
+            margin-top: 48px;
+            padding: 24px 0;
+            border-top: 1px solid #f1f5f9;
+            color: var(--muted);
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+
+        /* responsive */
+        @media(max-width:900px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .gallery {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            nav {
+                display: none
+            }
+        }
+
+        @media(max-width:520px) {
+            .grid {
+                grid-template-columns: 1fr
+            }
+        }
+
+        /* animations
+    /* reactive hover & interaction animations */
+        .hover-lift:hover {
+            transform: translateY(-6px) scale(1.02);
+            transition: 0.3s ease;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12)
+        }
+
+        .hover-glow:hover {
+            transition: 0.3s ease;
+            box-shadow: 0 0 18px rgba(217, 119, 6, 0.45)
+        }
+
+        .image-hover-zoom:hover {
+            transform: scale(1.08);
+            transition: 0.4s ease
+        }
+
+        /* smooth reactive button press */
+        .btn:active {
+            transform: scale(0.95);
+            transition: 0.1s
+        }
+
+        /* card reactive entry */
+        .card {
+            transition: 0.4s ease
+        }
+
+        /* fade, slide & zoom animations */
+        */ .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 0.8s ease forwards
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        .slide-up {
+            opacity: 0;
+            transform: translateY(40px);
+            animation: slideUp 0.9s ease forwards
+        }
+
+        @keyframes slideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        .zoom-in {
+            opacity: 0;
+            transform: scale(0.95);
+            animation: zoomIn 0.7s ease forwards
+        }
+
+        @keyframes zoomIn {
+            to {
+                opacity: 1;
+                transform: scale(1)
+            }
+        }
+
+        /* --- advanced animations added --- */
+        /* parallax hero */
+        .hero-image {
+            background-attachment: fixed;
+        }
+
+        /* ripple effect buttons */
+        .btn {
+            position: relative;
+            overflow: hidden
+        }
+
+        .btn::after {
+            content: "";
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.15);
+            transform: scale(0);
+            opacity: 0;
+            transition: 0.4s;
+            left: 50%;
+            top: 50%;
+        }
+
+        .btn:active::after {
+            width: 120px;
+            height: 120px;
+            transform: scale(1);
+            opacity: 1;
+            left: 50%;
+            top: 50%;
+        }
+
+        /* animated navbar on load */
+        nav a {
+            opacity: 0;
+            animation: navFade 1s forwards;
+        }
+
+        nav a:nth-child(1) {
+            animation-delay: 0.2s
+        }
+
+        nav a:nth-child(2) {
+            animation-delay: 0.3s
+        }
+
+        nav a:nth-child(3) {
+            animation-delay: 0.4s
+        }
+
+        nav a:nth-child(4) {
+            animation-delay: 0.5s
+        }
+
+        nav a:nth-child(5) {
+            animation-delay: 0.6s
+        }
+
+        @keyframes navFade {
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        /* gallery hover overlay */
+        .gallery img {
+            position: relative;
+            transition: 0.4s
+        }
+
+        .gallery img:hover {
+            filter: brightness(85%) saturate(120%) blur(0.5px)
+        }
+
+        /* loading animation */
+        body {
+            animation: fadePage 0.6s ease-out
+        }
+
+        @keyframes fadePage {
+            from {
+                opacity: 0
+            }
+
+            to {
+                opacity: 1
+            }
+        }
+
+        /* --- scroll-trigger animations (AOS-like) --- */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: 1s ease-out
+        }
+
+        .scroll-active {
+            opacity: 1;
+            transform: translateY(0)
+        }
+
+        /* sticky navbar reveal */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: white;
+            transition: 0.4s
+        }
+
+        header.scrolled {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transform: translateY(0)
+        }
+
+        /* skeleton loading */
+        .skeleton {
+            background: linear-gradient(90deg, #eee, #f5f5f5, #eee);
+            background-size: 200% 100%;
+            animation: skeletonLoad 1.5s infinite
+        }
+
+        @keyframes skeletonLoad {
+            0% {
+                background-position: 200% 0
+            }
+
+            100% {
+                background-position: -200% 0
+            }
+        }
+
+        /* smooth scrolling */
+        html {
+            scroll-behavior: smooth
+        }
+
+        /* dark mode */
+        body.dark {
+            background: #0f172a;
+            color: #e2e8f0
+        }
+
+        body.dark .card {
+            background: #1e293b;
+            color: #f8fafc
+        }
+
+        body.dark .btn-outline {
+            border-color: #f8fafc;
+            color: #f8fafc
+        }
+
+        body.dark nav a {
+            color: #f8fafc
+        }
+
+        body.dark footer {
+            color: #cbd5e1
+        }
+
+        /* dark-mode toggle button styling */
+        .dark-toggle:hover {
+            transform: scale(1.1);
+            transition: 0.3s
+        }
+
+        /* auto dark mode detect */
+        @media (prefers-color-scheme: dark) {
+            body:not(.light) {
+                background: #0f172a;
+                color: #e2e8f0;
+            }
+        }
+
+        /* floating WhatsApp */
+        #whatsapp-float {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: #25D366;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            z-index: 999;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            transition: 0.3s
+        }
+
+        #whatsapp-float:hover {
+            transform: scale(1.1)
+        }
+
+        /* floating Reserve button */
+        #reserve-float {
+            position: fixed;
+            bottom: 100px;
+            right: 24px;
+            padding: 12px 20px;
+            background: #d97706;
+            color: white;
+            border-radius: 30px;
+            font-weight: 700;
+            z-index: 999;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+            transition: 0.3s
+        }
+
+        #reserve-float:hover {
+            transform: scale(1.05)
+        }
+
+        /* scroll progress bar */
+        #progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: #d97706;
+            width: 0%;
+            z-index: 2000;
+            transition: width 0.1s
+        }
+
+        /* loader */
+        #loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 3000;
+            animation: fadeLoader 1.2s forwards;
+        }
+
+        @keyframes fadeLoader {
+            0% {
+                opacity: 1
+            }
+
+            100% {
+                opacity: 0;
+                visibility: hidden
+            }
+        }
+
+        /* motion blur transitions */
+        .motion-blur {
+            filter: blur(8px);
+            transition: 0.6s
+        }
+
+        .motion-clear {
+            filter: blur(0);
+            transition: 0.6s
+        }
+
+        /* animated menu tabs */
+        nav a:hover {
+            color: #d97706;
+            transform: translateY(-2px);
+            transition: 0.3s
+        }
+    </style>
+
+    <script>
+        /* scroll-trigger animation script */
+        const revealEls = document.querySelectorAll('.scroll-reveal');
+        const revealObs = new IntersectionObserver(entries => {
+            entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('scroll-active') } })
+        }, { threshold: 0.2 });
+        revealEls.forEach(el => revealObs.observe(el));
+
+        /* sticky navbar script */
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) header.classList.add('scrolled'); else header.classList.remove('scrolled');
+        });
+
+        /* dark mode toggle */
+        /* dark mode removed */
+        /* scroll progress bar */
+        window.addEventListener('scroll', () => {
+            const bar = document.getElementById('progress-bar');
+            const max = document.body.scrollHeight - window.innerHeight;
+            const percent = (window.scrollY / max) * 100;
+            bar.style.width = percent + '%';
+        });
+
+        /* auto motion blur */
+        window.addEventListener('scroll', () => {
+            const hero = document.querySelector('.hero');
+            if (window.scrollY > 50) { hero.classList.add('motion-blur'); hero.classList.remove('motion-clear'); }
+            else { hero.classList.add('motion-clear'); hero.classList.remove('motion-blur'); }
+        });
+
+        /* sun/moon toggle update */
+        function toggleDark() { document.body.classList.toggle('dark'); }
+    </script>
+</head>
+
+<body>
+    <div id="progress-bar"></div>
+    <div id="loader">
+        <h2 style='font-size:28px;color:#d97706'>Magic</h2>
+    </div>
+    <a id="whatsapp-float" href="https://wa.me/919876543210" target="_blank">💬</a>
+    <a id="reserve-float" href="#reserve">Reserve Table</a>
+    <div class="container">
+        <header>
+            <div class="brand">
+                <div class="logo">M</div>
+                <div>
+                    <div style="font-weight:800;font-size:18px">Magic</div>
+                    <div style="font-size:12px;color:var(--muted)">Fine dining · Local flavours</div>
+                </div>
+            </div>
+            <nav>
+                <a href="#menu">Menu</a>
+                <a href="#reserve">Reserve</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#contact">Contact</a>
+                <a class="cta" href="#order">Order Now</a>
+            </nav>
+
+        </header>
+
+        <main>
+            <section class="hero fade-in">
+                <div>
+                    <div class="eyebrow">New & Trending</div>
+                    <h1>Welcome to <span style="color:var(--accent)">Magic</span> — flavours that surprise</h1>
+                    <p>Experience an unforgettable meal with dishes crafted from fresh, locally sourced ingredients.
+                        Seasonal menus, handmade desserts and a warm ambience for family & friends.</p>
+
+                    <div class="actions">
+                        <a class="btn btn-primary" href="#reserve">Book a Table</a>
+                        <a class="btn btn-outline" href="#menu">See Menu</a>
+                    </div>
+
+                    <div style="display:flex;gap:12px;margin-top:22px;align-items:center">
+                        <div class="card slide-up" style="display:flex;gap:12px;align-items:center">
+                            <div
+                                style="width:46px;height:46px;border-radius:8px;background:linear-gradient(135deg,#fef3c7,#fde68a);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--dark)">
+                                ★</div>
+                            <div>
+                                <div style="font-weight:700">Top Rated</div>
+                                <div style="font-size:13px;color:var(--muted)">Loved by customers in the neighbourhood
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card slide-up" style="display:flex;gap:12px;align-items:center">
+                            <div
+                                style="width:46px;height:46px;border-radius:8px;background:linear-gradient(135deg,#d1fae5,#86efac);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--dark)">
+                                🍽</div>
+                            <div>
+                                <div style="font-weight:700">Seasonal Menu</div>
+                                <div style="font-size:13px;color:var(--muted)">Fresh ingredients, rotating specials
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-image card">
+                    <img class="zoom-in" alt="Delicious plated food"
+                        src="https://images.unsplash.com/photo-1555993539-1732d6e7feae?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=5b2f1d2b5b2a6f8a3f8bce7d7c6aed6f">
+                </div>
+            </section>
+
+            <section id="menu">
+                <div class="section-title">
+                    <div>
+                        <h2>Our Menu</h2>
+                        <div style="color:var(--muted);">Hand-picked favourites & chef specials</div>
+                    </div>
+                    <div style="color:var(--muted);font-weight:600">Open Daily • 11:30am – 11:00pm</div>
+                </div>
+
+                <div class="grid" style="margin-top:18px">
+                    <div class="menu-item">
+                        <div style="font-weight:700">Magic Thali <span class="price">₹349</span></div>
+                        <div style="color:var(--muted);font-size:13px;margin-top:6px">A curated platter with seasonal
+                            curries, rice, bread & dessert.</div>
+                    </div>
+                    <div class="menu-item">
+                        <div style="font-weight:700">Grilled Paneer Steak <span class="price">₹299</span></div>
+                        <div style="color:var(--muted);font-size:13px;margin-top:6px">Marinated paneer with herb butter
+                            and roasted veggies.</div>
+                    </div>
+                    <div class="menu-item">
+                        <div style="font-weight:700">Signature Magic Burger <span class="price">₹259</span></div>
+                        <div style="color:var(--muted);font-size:13px;margin-top:6px">Juicy patty, house sauce, and
+                            crisp fries.</div>
+                    </div>
+                    <div class="menu-item">
+                        <div style="font-weight:700">Spiced Mango Chicken <span class="price">₹329</span></div>
+                        <div style="color:var(--muted);font-size:13px;margin-top:6px">Tangy, lightly spiced chicken
+                            simmered in mango sauce.</div>
+                    </div>
+                    <div class="menu-item">
+                        <div style="font-weight:700">Truffle Mac & Cheese <span class="price">₹279</span></div>
+                        <div style="color:var(--muted);font-size:13px;margin-top:6px">Creamy pasta finished with truffle
+                            oil and parmesan.</div>
+                    </div>
+                    <div class="menu-item">
+                        <div style="font-weight:700">Molten Chocolate Cake <span class="price">₹149</span></div>
+                        <div style="color:var(--muted);font-size:13px;margin-top:6px">Warm chocolate cake with oozing
+                            centre & vanilla gelato.</div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="reserve">
+                <div class="section-title">
+                    <div>
+                        <h2>Reserve a Table</h2>
+                        <div style="color:var(--muted);">Walk-ins welcome — we recommend booking for weekends</div>
+                    </div>
+                </div>
+
+                <div style="display:flex;gap:18px;margin-top:16px;flex-wrap:wrap">
+                    <div style="flex:1;min-width:280px" class="card slide-up">
+                        <form id="reserveForm" onsubmit="return handleReservation(event)">
+                            <div style="margin-bottom:10px"><label
+                                    style="font-weight:700;font-size:14px">Name</label><input required type="text"
+                                    id="name" placeholder="Your name"
+                                    style="width:100%;padding:10px;border-radius:8px;border:1px solid #e6eef7;margin-top:6px" />
+                            </div>
+                            <div style="margin-bottom:10px"><label
+                                    style="font-weight:700;font-size:14px">Phone</label><input required type="tel"
+                                    id="phone" placeholder="(+91) 98765 43210"
+                                    style="width:100%;padding:10px;border-radius:8px;border:1px solid #e6eef7;margin-top:6px" />
+                            </div>
+                            <div class="form-row" style="margin-bottom:10px">
+                                <input required type="date" id="date" />
+                                <input required type="time" id="time" />
+                            </div>
+                            <div style="margin-bottom:10px"><label style="font-weight:700;font-size:14px">Guests</label>
+                                <select id="guests"
+                                    style="width:100%;padding:10px;border-radius:8px;border:1px solid #e6eef7;margin-top:6px">
+                                    <option>1</option>
+                                    <option>2</option>
+                                    <option>3</option>
+                                    <option>4</option>
+                                    <option>5+</option>
+                                </select>
+                            </div>
+                            <div class="form-actions">
+                                <button class="btn btn-primary" type="submit">Request Reservation</button>
+                                <small style="display:block;margin-top:8px;color:var(--muted)">We'll call to confirm
+                                    your booking.</small>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div style="flex:1;min-width:280px" class="card slide-up">
+                        <h3 style="margin-top:0">Private Events & Catering</h3>
+                        <p style="color:var(--muted)">Host your next birthday, anniversary or corporate lunch with us.
+                            We offer customised menus and dedicated staff.</p>
+                        <ul style="color:var(--muted)">
+                            <li>Custom menus</li>
+                            <li>Buffet & plated service</li>
+                            <li>Audio/visual support on request</li>
+                        </ul>
+                        <a class="btn btn-outline" href="#contact" style="margin-top:12px;display:inline-block">Contact
+                            Events Team</a>
+                    </div>
+                </div>
+            </section>
+
+            <section id="gallery">
+                <div class="section-title">
+                    <h2>Gallery</h2>
+                    <div style="color:var(--muted)">A taste of what awaits</div>
+                </div>
+                <div class="gallery" style="margin-top:12px">
+                    <img alt="gallery"
+                        src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=9f6b2e9f3f1e2a4a0b6d2e6b7a7f8c9d">
+                    <img alt="gallery"
+                        src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f">
+                    <img alt="gallery"
+                        src="https://images.unsplash.com/photo-1541544180-6d2f8b98e3b5?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=7f8e9d0c1b2a3d4e5f6a7b8c9d0e1f2a">
+                    <img alt="gallery"
+                        src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d">
+                </div>
+            </section>
+
+            <section id="contact">
+                <div class="section-title">
+                    <h2>Contact & Location</h2>
+                    <div style="color:var(--muted)">We'd love to hear from you</div>
+                </div>
+                <div style="display:flex;gap:18px;margin-top:12px;flex-wrap:wrap">
+                    <div style="flex:1;min-width:280px" class="card slide-up">
+                        <h3 style="margin-top:0">Magic Restaurant</h3>
+                        <p style="color:var(--muted);margin-bottom:6px">123 Foodie Lane, Hometown</p>
+                        <p style="font-weight:700">Phone: <a href="tel:+919876543210">+91 98765 43210</a></p>
+                        <p style="font-weight:700">Email: <a
+                                href="mailto:hello@magicrestaurant.com">hello@magicrestaurant.com</a></p>
+                        <div style="margin-top:12px"><a class="btn btn-outline" href="#">Get Directions</a></div>
+                    </div>
+
+                    <div style="flex:1;min-width:300px" class="card slide-up">
+                        <!-- Map placeholder: replace src with your Google Maps embed -->
+                        <iframe style="width:100%;height:220px;border:0;border-radius:8px"
+                            src="https://maps.google.com/maps?q=delhi&t=&z=13&ie=UTF8&iwloc=&output=embed"
+                            loading="lazy"></iframe>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer>
+            <div>© <strong>Magic</strong> — All rights reserved.</div>
+            <div style="color:var(--muted)">Follow us on <span style="font-weight:700">Instagram</span> · <span
+                    style="font-weight:700">Facebook</span></div>
+        </footer>
+    </div>
+
+    <script>
+        function handleReservation(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const date = document.getElementById('date').value;
+            const time = document.getElementById('time').value;
+            if (!name || !phone || !date || !time) { alert('Please fill all fields'); return false }
+            alert('Thanks, ' + name + '. We received your request. We will call to confirm.');
+            document.getElementById('reserveForm').reset();
+            return false;
+        }
+    </script>
+</body>
+
+</html>
